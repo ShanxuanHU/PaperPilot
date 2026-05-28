@@ -71,6 +71,8 @@ The temporary `papers` JSON file must be an array of objects with these fields:
 
 Extra fields are allowed, but do not remove the required ones.
 
+`abstract` is not a raw dump requirement. Because the final `摘要速览` section is rendered directly from `papers[*].abstract`, write it in concise Chinese. Important academic terms should be Chinese first, with English in parentheses on first mention.
+
 ## Summary Writing
 
 Fill the generated template only.
@@ -79,6 +81,7 @@ Fill the generated template only.
 
 - Write 1-3 short paragraphs.
 - Summarize the main signal across the selected papers.
+- Important academic terms should be Chinese first, with English in parentheses on first mention.
 
 ### `summary.trends`
 
@@ -93,6 +96,8 @@ Fill the generated template only.
 ## Output Constraints
 
 - Final summary output must be Chinese only.
+- The full final note must stay Chinese-first, including each paper's `摘要速览`.
+- Important academic terms should be Chinese first, with English in parentheses on first mention.
 - Do not add Top 3 detailed analysis blocks.
 - Do not invent a second schema.
 - Do not bypass repository scripts for the final note.

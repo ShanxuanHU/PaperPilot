@@ -4,8 +4,13 @@ function Get-ResearchVaultRoot {
     [CmdletBinding()]
     param()
 
+    if ($env:PAPERPILOT_VAULT_ROOT) {
+        return [string]$env:PAPERPILOT_VAULT_ROOT
+    }
+
     $folderName = ([string][char]0x8BBA) + ([string][char]0x6587)
-    return "C:\Users\29372\Documents\$folderName\AI Research Vault"
+    $documentsPath = [Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)
+    return Join-Path (Join-Path $documentsPath $folderName) 'AI Research Vault'
 }
 
 function Get-DefaultAutomationConfig {
@@ -13,16 +18,19 @@ function Get-DefaultAutomationConfig {
     param()
 
     $vaultRoot = Get-ResearchVaultRoot
+    $repoRoot = Split-Path -Parent $PSScriptRoot
+    $stateRoot = Join-Path $repoRoot 'state'
+    $secretsRoot = Join-Path $repoRoot '.secrets'
 
     [PSCustomObject]@{
         VaultRoot             = $vaultRoot
         QueueBibPath          = Join-Path $vaultRoot 'Papers\_queue\paper_queue.bib'
         ReadStatePath         = Join-Path $vaultRoot 'Papers\_state\read_papers.json'
         DailyNoteDirectory    = Join-Path $vaultRoot 'Papers\Daily'
-        PendingSyncPath       = 'D:\Code_Projects\PaperPilot\state\pending_zotero_sync.json'
-        WorkingStateDirectory = 'D:\Code_Projects\PaperPilot\state'
-        WorkingAssetDirectory = 'D:\Code_Projects\PaperPilot\state\_assets'
-        SecretsPath           = 'D:\Code_Projects\PaperPilot\.secrets\zotero.env'
+        PendingSyncPath       = Join-Path $stateRoot 'pending_zotero_sync.json'
+        WorkingStateDirectory = $stateRoot
+        WorkingAssetDirectory = Join-Path $stateRoot '_assets'
+        SecretsPath           = Join-Path $secretsRoot 'zotero.env'
         QueueCollectionName   = 'Codex Daily Paper Queue'
         TopicCollections      = @('AI-ML', 'Embodied AI', 'Robotics', 'VLA-Agents', 'World Models', 'Other')
         ArxivCategories       = @('cs.AI', 'cs.LG', 'cs.RO', 'cs.CV', 'cs.CL')

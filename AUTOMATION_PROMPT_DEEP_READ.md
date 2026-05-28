@@ -2,7 +2,7 @@
 
 Automation ID: `zotero-paper-deep-read-to-obsidian`
 
-Work in `D:\Code_Projects\PaperPilot`.
+Work in this repository root.
 
 Deep read remains script-driven. Do not generate a final Markdown note outside the repository workflow.
 
@@ -25,6 +25,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Start-DeepReadWorkflow.ps1
    - otherwise use `paper.pdf_url`
    - otherwise use `paper.url` and the abstract
    - fill the JSON `summary` fields and `images[*].caption`
+   - write all filled content in Chinese; important academic terms should be Chinese first, with English in parentheses on first mention
 5. Run:
 
 ```powershell

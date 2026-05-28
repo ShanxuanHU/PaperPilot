@@ -1,3 +1,9 @@
 .secrets/
 state/
 automation_outputs/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini
+__pycache__/

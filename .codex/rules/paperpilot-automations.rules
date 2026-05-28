@@ -1,0 +1,98 @@
+# Allow the PaperPilot automation entrypoints to run outside the sandbox.
+# These scripts need network access, Zotero access, and writes to the configured
+# Obsidian vault path, which may live outside the repository checkout.
+
+prefix_rule(
+    pattern = [
+        "powershell",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".\\scripts\\New-MorningBriefTemplate.ps1",
+    ],
+    decision = "allow",
+    justification = "PaperPilot morning brief needs to generate its repository-managed JSON template.",
+    match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\New-MorningBriefTemplate.ps1 -PapersJsonPath .\\state\\morning-brief-papers.json",
+    ],
+    not_match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\Start-DeepReadWorkflow.ps1",
+        "powershell -ExecutionPolicy Bypass -Command Get-ChildItem",
+    ],
+)
+
+prefix_rule(
+    pattern = [
+        "powershell",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".\\scripts\\Invoke-MorningBriefWorkflow.ps1",
+    ],
+    decision = "allow",
+    justification = "PaperPilot morning brief needs to validate and finalize the generated note into the configured vault.",
+    match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\Invoke-MorningBriefWorkflow.ps1 -InputJsonPath .\\state\\2026-05-28.morning-brief.json -FinalizeToVault",
+    ],
+    not_match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\Start-DeepReadWorkflow.ps1",
+        "powershell -ExecutionPolicy Bypass -Command Get-ChildItem",
+    ],
+)
+
+prefix_rule(
+    pattern = [
+        "powershell",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".\\scripts\\Start-DeepReadWorkflow.ps1",
+    ],
+    decision = "allow",
+    justification = "PaperPilot deep read needs Zotero API access and local PDF/template preparation.",
+    match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\Start-DeepReadWorkflow.ps1",
+    ],
+    not_match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\Invoke-MorningBriefWorkflow.ps1",
+        "powershell -ExecutionPolicy Bypass -Command Get-ChildItem",
+    ],
+)
+
+prefix_rule(
+    pattern = [
+        "powershell",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".\\scripts\\Invoke-DeepReadWorkflow.ps1",
+    ],
+    decision = "allow",
+    justification = "PaperPilot deep read needs to generate the note, finalize to the configured vault, and archive the Zotero item.",
+    match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\Invoke-DeepReadWorkflow.ps1 -InputJsonPath .\\state\\2026-05-28 - Example Paper.deep-read.json -FinalizeToVault",
+    ],
+    not_match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\Invoke-MorningBriefWorkflow.ps1",
+        "powershell -ExecutionPolicy Bypass -Command Get-ChildItem",
+    ],
+)
+
+prefix_rule(
+    pattern = [
+        "powershell",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".\\scripts\\Retry-PendingZoteroSync.ps1",
+    ],
+    decision = "prompt",
+    justification = "Retrying pending Zotero sync is a recovery operation; prompt before running it outside the sandbox.",
+    match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\Retry-PendingZoteroSync.ps1",
+    ],
+    not_match = [
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\Start-DeepReadWorkflow.ps1",
+        "powershell -ExecutionPolicy Bypass -Command Get-ChildItem",
+    ],
+)

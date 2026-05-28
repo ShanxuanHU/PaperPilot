@@ -1,15 +1,18 @@
 # Deprecated Single-Task Prompt
 
-旧的单体 `daily-zotero-ai-paper-to-obsidian` 自动化已弃用。
+The old single-task automation `daily-zotero-ai-paper-to-obsidian` is deprecated.
 
-请改用以下两个独立自动化提示词：
+Use these two prompts instead:
 
 - `AUTOMATION_PROMPT_MORNING_BRIEF.md`
 - `AUTOMATION_PROMPT_DEEP_READ.md`
 
-新结构说明：
+Current split:
 
-- 学术早报：`scripts/Start-MorningBriefWorkflow.ps1` → `scripts/Invoke-MorningBriefWorkflow.ps1`
-- 论文精读：`scripts/Start-DeepReadWorkflow.ps1` → `scripts/Invoke-DeepReadWorkflow.ps1`
+- morning brief: skill-driven discovery + repository templating/finalize
+- deep read: repository scripts for queue selection, note generation, and Zotero archive
 
-旧脚本 `Start-DailyPaperWorkflow.ps1` / `Invoke-DailyPaperWorkflow.ps1` 仅保留兼容，不应再作为新的自动化入口。
+Legacy scripts remain only for compatibility:
+
+- `scripts/Start-DailyPaperWorkflow.ps1`
+- `scripts/Invoke-DailyPaperWorkflow.ps1`

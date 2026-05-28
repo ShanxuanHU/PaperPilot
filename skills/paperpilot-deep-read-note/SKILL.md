@@ -60,6 +60,7 @@ Fill the existing JSON fields only.
 
 ## Writing Style
 - Chinese only
+- Important academic terms should be Chinese first, with English in parentheses on first mention, and this rule applies across all summary fields and image captions
 - No old bilingual sections
 - Be specific, not flattering
 - If full text is unavailable, say clearly which details could not be verified

@@ -12,8 +12,8 @@
     "zotero_archive_status": "Pending",
     "full_text_access": "available",
     "pdf_url": "https://arxiv.org/pdf/0000.00000.pdf",
-    "local_pdf_path": "D:\\Code_Projects\\PaperPilot\\state\\_assets\\2026-01-01 - Example Paper Title\\paper.pdf",
-    "asset_directory": "D:\\Code_Projects\\PaperPilot\\state\\_assets\\2026-01-01 - Example Paper Title",
+    "local_pdf_path": "<repo-root>\\state\\_assets\\2026-01-01 - Example Paper Title\\paper.pdf",
+    "asset_directory": "<repo-root>\\state\\_assets\\2026-01-01 - Example Paper Title",
     "selection_reason": "first unread paper in Better BibTeX queue"
   },
   "summary": {
@@ -29,7 +29,7 @@
   },
   "images": [
     {
-      "path": "D:\\Code_Projects\\PaperPilot\\state\\_assets\\2026-01-01 - Example Paper Title\\images\\figure1.png",
+      "path": "<repo-root>\\state\\_assets\\2026-01-01 - Example Paper Title\\images\\figure1.png",
       "relative_path": "_assets/2026-01-01 - Example Paper Title/images/figure1.png",
       "caption": "这张图展示了整体方法框架 (overall framework)。需要解释输入、模块关系和输出各是什么。",
       "source": "arxiv_source"
