@@ -1,0 +1,24 @@
+[
+  {
+    "arxiv_id": "2601.00001",
+    "title": "Example Morning Brief Paper",
+    "authors": "First Author, Second Author",
+    "abstract": "This paper studies an AI topic and reports its main findings in the abstract.",
+    "published": "2026-01-01",
+    "url": "https://arxiv.org/abs/2601.00001",
+    "pdf_url": "https://arxiv.org/pdf/2601.00001.pdf",
+    "matched_domain": "Embodied AI",
+    "matched_categories": [
+      "cs.RO",
+      "cs.AI"
+    ],
+    "score": {
+      "total": 2.41,
+      "domain": 2.6,
+      "recency": 3.0,
+      "popularity": 1.2,
+      "quality": 1.0
+    },
+    "existing_note_path": "C:\\Users\\29372\\Documents\\AI Research Vault\\Papers\\DeepRead\\2025-12-28 - Example Related Note.md"
+  }
+]

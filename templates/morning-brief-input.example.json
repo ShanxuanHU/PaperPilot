@@ -1,0 +1,41 @@
+{
+  "brief": {
+    "date": "2026-01-01",
+    "note_path": "C:\\Users\\29372\\Documents\\AI Research Vault\\Papers\\MorningBrief\\2026-01-01 - morning-brief.md",
+    "source_summary": "arXiv recent 30 days + Semantic Scholar hot papers from the last year"
+  },
+  "papers": [
+    {
+      "arxiv_id": "2601.00001",
+      "title": "Example Morning Brief Paper",
+      "authors": "First Author, Second Author",
+      "abstract": "This paper studies an AI topic and reports its main findings in the abstract.",
+      "published": "2026-01-01",
+      "url": "https://arxiv.org/abs/2601.00001",
+      "pdf_url": "https://arxiv.org/pdf/2601.00001.pdf",
+      "matched_domain": "Embodied AI",
+      "matched_categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "score": {
+        "total": 2.41,
+        "domain": 2.6,
+        "recency": 3.0,
+        "popularity": 1.2,
+        "quality": 1.0
+      },
+      "existing_note_path": "C:\\Users\\29372\\Documents\\AI Research Vault\\Papers\\DeepRead\\2025-12-28 - Example Related Note.md"
+    }
+  ],
+  "summary": {
+    "overview": "Write 1 to 3 short Chinese paragraphs summarizing the main signal across today's papers.",
+    "trends": "- Trend 1\\n- Trend 2\\n- Trend 3",
+    "reading_order": "Explain which papers deserve deep reading first and which can be skimmed."
+  },
+  "tags": [
+    "#morning-brief",
+    "#ai",
+    "#paper-radar"
+  ]
+}

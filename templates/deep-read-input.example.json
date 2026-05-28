@@ -1,0 +1,48 @@
+{
+  "paper": {
+    "title": "Example Paper Title",
+    "read_date": "2026-01-01",
+    "source": "zotero_queue",
+    "authors": "First, Author and Second, Author",
+    "year": "2026",
+    "abstract": "Example abstract for a queued paper.",
+    "venue_or_arxiv": "arXiv",
+    "url": "https://arxiv.org/abs/0000.00000",
+    "zotero_key": "",
+    "arxiv_id": "0000.00000",
+    "topic_collection": "Embodied AI",
+    "zotero_archive_status": "Pending",
+    "full_text_access": "available",
+    "pdf_url": "https://arxiv.org/pdf/0000.00000.pdf",
+    "local_pdf_path": "D:\\Code_Projects\\PaperPilot\\state\\_assets\\2026-01-01 - Example Paper Title\\paper.pdf",
+    "asset_directory": "D:\\Code_Projects\\PaperPilot\\state\\_assets\\2026-01-01 - Example Paper Title",
+    "selection_reason": "first unread paper in Better BibTeX queue"
+  },
+  "summary": {
+    "research_problem": "解释这篇论文到底要解决什么问题，当前方法卡在哪里，以及为什么这个问题值得做。",
+    "method_overview": "按模块拆开讲方法，说明输入、核心机制、训练或推理流程。",
+    "key_innovations": "- 创新点 1\n- 创新点 2\n- 创新点 3",
+    "experimental_results": "总结数据集、baseline、ablation、关键指标和主要结果。",
+    "deep_analysis": "从研究价值、优势、局限、适用场景几个角度做深入分析。",
+    "related_work_comparison": "把它与最相关的工作放在一起比较，说明它究竟新在哪里、强在哪里、弱在哪里。",
+    "technical_positioning": "说明它属于哪条技术路线，对 AI / 具身智能研究意味着什么。",
+    "future_work": "- 可继续追的问题 1\n- 可继续追的问题 2",
+    "comprehensive_evaluation": "给出综合评价、适合重点关注的点、可借鉴点和批判性观察。",
+    "my_notes": "留给后续补充个人阅读笔记、复现计划或项目联想。",
+    "related_papers": "- [[Related Paper A|Related Paper A]]\n- [[Related Paper B|Related Paper B]]",
+    "external_resources": "- [Paper](https://arxiv.org/abs/0000.00000)\n- [Code](https://github.com/example/repo)"
+  },
+  "images": [
+    {
+      "path": "D:\\Code_Projects\\PaperPilot\\state\\_assets\\2026-01-01 - Example Paper Title\\images\\figure1.png",
+      "relative_path": "_assets/2026-01-01 - Example Paper Title/images/figure1.png",
+      "caption": "这张图给出整体方法框架，需要说明输入、关键模块和输出之间的关系。",
+      "source": "arxiv_source"
+    }
+  ],
+  "tags": [
+    "#paper",
+    "#deep-read",
+    "#ai"
+  ]
+}

@@ -1,0 +1,33 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)]
+    [string]$InputJsonPath,
+
+    [string]$OutputPath
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+Import-Module (Join-Path $PSScriptRoot 'DailyPaperAutomation.psm1') -Force -DisableNameChecking
+
+$inputObject = Read-Utf8TextFile -Path $InputJsonPath | ConvertFrom-Json
+$markdown = New-DailyPaperMarkdown -InputObject $inputObject
+$errors = @(Test-DailyPaperMarkdown -Markdown $markdown)
+if ($errors.Count -gt 0) {
+    throw ('Generated note failed validation: ' + ($errors -join '; '))
+}
+
+if (-not $OutputPath) {
+    $config = Get-DefaultAutomationConfig
+    $safeTitle = Sanitize-FileName -Name $inputObject.paper.title
+    $fileName = '{0} - {1}.md' -f $inputObject.paper.read_date, $safeTitle
+    $OutputPath = Join-Path $config.WorkingStateDirectory $fileName
+}
+
+Write-Utf8NoBomFile -Path $OutputPath -Content $markdown
+
+[PSCustomObject]@{
+    output_path = $OutputPath
+    validation_status = 'Passed'
+} | ConvertTo-Json -Depth 5

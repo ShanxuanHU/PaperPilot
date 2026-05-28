@@ -1,0 +1,43 @@
+{
+  "paper": {
+    "title": "Example Paper Title",
+    "read_date": "2026-01-01",
+    "source": "zotero_queue",
+    "authors": "First, Author and Second, Author",
+    "venue_or_arxiv": "arXiv",
+    "url": "https://arxiv.org/abs/0000.00000",
+    "zotero_key": "",
+    "arxiv_id": "0000.00000",
+    "topic_collection": "AI-ML",
+    "zotero_archive_status": "Pending",
+    "full_text_access": "available",
+    "pdf_url": "https://arxiv.org/pdf/0000.00000.pdf",
+    "local_pdf_path": "D:\\Code_Projects\\PaperPilot\\state\\_assets\\2026-01-01 - Example Paper Title\\paper.pdf",
+    "asset_directory": "D:\\Code_Projects\\PaperPilot\\state\\_assets\\2026-01-01 - Example Paper Title",
+    "selection_reason": "first unread paper in Better BibTeX queue"
+  },
+  "summary": {
+    "one_sentence": "用 1-2 句写清楚这篇论文最值得记住的结论。",
+    "problem": "解释作者到底想解决什么问题，为什么这个问题难，现有方法卡在哪里。",
+    "contributions": "- 贡献 1\n- 贡献 2\n- 贡献 3",
+    "method": "按模块拆开讲方法。优先写输入是什么、核心机制是什么、训练或推理流程是什么。",
+    "evidence": "说明作者做了哪些实验、对比了哪些基线 (baseline)、有没有消融实验 (ablation) 和泛化验证。",
+    "results": "提炼最关键的结果，不要泛泛说“效果更好”，尽量写清在哪些设置下更好、代价是什么。",
+    "value": "说明这篇论文对 AI / 具身智能研究、以及对我个人后续阅读或项目有什么价值。",
+    "limitations": "指出方法假设、数据依赖、实验盲区、可扩展性、部署风险等真实局限。",
+    "follow_ups": "- 我还想确认什么？\n- 可以继续读哪些相关论文？\n- 如果复现，最先该看哪部分？"
+  },
+  "images": [
+    {
+      "path": "D:\\Code_Projects\\PaperPilot\\state\\_assets\\2026-01-01 - Example Paper Title\\images\\figure1.png",
+      "relative_path": "_assets/2026-01-01 - Example Paper Title/images/figure1.png",
+      "caption": "这张图展示了整体方法框架 (overall framework)。需要解释输入、模块关系和输出各是什么。",
+      "source": "arxiv_source"
+    }
+  ],
+  "tags": [
+    "#paper",
+    "#ai",
+    "#embodied-intelligence"
+  ]
+}
